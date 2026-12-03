@@ -1,0 +1,29 @@
+{
+ "name": "Gaffer \u00b7 FPL coach",
+ "short_name": "Gaffer",
+ "description": "Best line-up, captain, transfers and chips for your FPL team.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0a4a28",
+ "theme_color": "#0a4a28",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
