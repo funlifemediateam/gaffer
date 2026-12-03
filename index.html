@@ -306,6 +306,31 @@ h1,h2,h3{overflow-wrap:anywhere}
   .pl{width:calc(20% - 3px)}
   .plate .n{font-size:14px;letter-spacing:-.01em;padding:4px 2px 3px}
 }
+@media (max-width:640px){
+  .logo small{display:none}
+  .brand{padding:10px 0 2px}
+  .chg{min-height:44px;padding:10px 16px;font-size:16px}
+  .team{padding:2px 0 10px}
+  .team b{font-size:26px}
+  .team span{font-size:16px;margin-top:1px}
+  nav.tabs{padding-bottom:12px;gap:6px}
+  .tab{min-height:44px;padding:9px 10px}
+  main{padding-top:12px}
+  .gw{padding:12px 12px 14px}
+  .gwnav h2{font-size:25px}
+  .navb{min-height:42px}
+  .dl{font-size:15.5px;margin:6px 0 10px}
+  .st{padding:8px 4px}
+  .st b{font-size:24px}
+  .st.main{padding:8px 4px}
+  .st.main b{font-size:40px}
+  .st span{font-size:13.5px;margin-top:4px}
+  .range{font-size:15.5px;margin-top:8px}
+  .pitchhead{padding:8px 12px}
+}
+.pl,.bench .pl{width:auto;flex:0 1 112px;max-width:27%}
+@media (max-width:420px){.pl,.bench .pl{width:auto;flex:0 1 100px;max-width:28%}}
+.bench .pl .ord{margin-bottom:14px;display:block}
 
 </style>
 </head>
@@ -658,12 +683,12 @@ function leagueRank(id){const L=st.snap&&st.snap.league;if(!L)return '';const r=
 function renderTop(){
   const e=((st.M&&st.M.T)||{}).entry;
   $('#teamName').textContent=e?e.name:'Choose your team';
-  $('#teamSub').textContent=e?(e.manager+(leagueRank(e.id)?' · '+leagueRank(e.id)+' in your league':'')+(e.pts!=null?' · '+e.pts+' points':'')):'Tap “Change team” to pick yours';
+  $('#teamSub').textContent=e?(e.manager+(leagueRank(e.id)?' · '+leagueRank(e.id)+' in your league':'')+(e.pts!=null&&innerWidth>640?' · '+e.pts+' points':'')):'Tap “Change team” to pick yours';
 }
 function gwHead(i,g,opts){
   const M=st.M,last=Math.min(5,M.gws.length-1),dl=M.ev.get(M.gws[0]).dl;
   return '<div class="gwnav"><button class="navb" data-hg="'+(i-1)+'"'+(i<=0?' disabled':'')+' aria-label="Previous gameweek">‹ Previous</button><h2>Gameweek '+g+'</h2><button class="navb" data-hg="'+(i+1)+'"'+(i>=last?' disabled':'')+' aria-label="Next gameweek">Next ›</button></div>'+
-    '<p class="dl">'+(i===0?'This week · Deadline <b>'+esc(dayText(dl))+'</b> ('+esc(leftText(dl))+')':(i===1?'Next week':'In '+i+' weeks')+' · early prediction, it will change')+'</p>';
+    '<p class="dl">'+(i===0?'Deadline <b>'+esc(dayText(dl))+'</b> ('+esc(leftText(dl))+')':(i===1?'Next week':'In '+i+' weeks')+' · early prediction, it will change')+'</p>';
 }
 function plate(M,p,g,o){
   const pts=(p.proj[g]||0)*(o.cap?2:1);
@@ -705,7 +730,7 @@ function viewHome(){
   const i=Math.min(st.hg||0,M.gws.length-1),g=M.gws[i],now=i===0;
   const b=bestXI(SQ.sq,g),sim=simXI(b,g),LP=leaguePreds(g);const me=LP.rows.find(x=>x.id===st.cur);
   const hero='<section class="gw">'+gwHead(i,g)+
-    '<div class="stats3"><div class="st"><b>'+Math.round(LP.avg)+'</b><span>League average</span></div><div class="st main"><b id="bigPts" data-v="'+Math.round(b.pts)+'">'+Math.round(b.pts)+'</b><span>Your predicted points</span></div><div class="st"><b>'+(me?ord(me.wk):'–')+'</b><span>Predicted place this week</span></div></div>'+
+    '<div class="stats3"><div class="st"><b>'+Math.round(LP.avg)+'</b><span>League average</span></div><div class="st main"><b id="bigPts" data-v="'+Math.round(b.pts)+'">'+Math.round(b.pts)+'</b><span>Your predicted points</span></div><div class="st"><b>'+(me?ord(me.wk):'–')+'</b><span>Your place this week</span></div></div>'+
     '<p class="range">Most likely between <b>'+Math.round(sim.lo)+'</b> and <b>'+Math.round(sim.hi)+'</b> points</p></section>';
   const cap=b.cap,vice=b.vice;
   const tips=[];
