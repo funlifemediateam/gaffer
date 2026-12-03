@@ -14,14 +14,17 @@ async function buildSnapshot(getJSON, opts, onStep){
   const lastIds=played.slice(-4);
   const live={};
   for(const g of lastIds){step('minutes GW'+g);const L=await getJSON(B+'event/'+g+'/live/');live[g]=new Map(L.elements.map(x=>[x.id,x.stats]));}
-  const cols=['id','web','team','pos','cost','status','chance','news','min','starts','tp','form','ppg','sel','xg90','xa90','sv90','dc90','bonus','yc','pen','ccs','gs','as','cs','tin','rm','ep'];
+  const cols=['id','web','team','pos','cost','status','chance','news','min','starts','tp','form','ppg','sel','xg90','xa90','sv90','dc90','bonus','yc','pen','ccs','gs','as','cs','tin','rm','ep','rp','tout','cce','cor','dfk','nm'];
   const n=v=>{const x=+v;return isFinite(x)?x:0};
   const players=bs.elements.filter(e=>e.status!=='u'||e.minutes>0).map(e=>[
     e.id,e.web_name,e.team,e.element_type,e.now_cost,e.status,e.chance_of_playing_next_round==null?null:e.chance_of_playing_next_round,
     e.news||'',e.minutes,e.starts||0,e.total_points,n(e.form),n(e.points_per_game),n(e.selected_by_percent),
     n(e.expected_goals_per_90),n(e.expected_assists_per_90),n(e.saves_per_90),n(e.defensive_contribution_per_90),
     e.bonus,e.yellow_cards,e.penalties_order||0,e.cost_change_start,e.goals_scored,e.assists,e.clean_sheets,e.transfers_in_event,
-    lastIds.map(g=>{const s=live[g].get(e.id);return s?s.minutes:0}),n(e.ep_next)]);
+    lastIds.map(g=>{const s=live[g].get(e.id);return s?s.minutes:0}),n(e.ep_next),
+    lastIds.map(g=>{const s=live[g].get(e.id);return s?s.total_points:0}),e.transfers_out_event||0,e.cost_change_event||0,
+    e.corners_and_indirect_freekicks_order||0,e.direct_freekicks_order||0,
+    ((e.first_name||'')+' '+(e.second_name||'')).trim()]);
   let teamIds=((opts&&opts.teamIds)||[]).map(Number);let league=null;
   if(opts&&opts.leagueId){
     step('league table');const L=await getJSON(B+'leagues-classic/'+opts.leagueId+'/standings/');

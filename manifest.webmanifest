@@ -1,13 +1,13 @@
 {
  "name": "Gaffer \u00b7 FPL coach",
  "short_name": "Gaffer",
- "description": "Best line-up, captain, transfers and chips for your FPL team.",
+ "description": "Your best team, captain, transfers, chances to score and predicted results for FPL.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0a4a28",
- "theme_color": "#0a4a28",
+ "background_color": "#37003c",
+ "theme_color": "#37003c",
  "icons": [
   {
    "src": "icon-192.png",
