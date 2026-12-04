@@ -47,7 +47,7 @@ async function buildSnapshot(getJSON, opts, onStep){
   }
   return {v:2,at:new Date().toISOString(),teamIds,squads,leagueId:league?league.id:null,league,
     events:ev.map(e=>[e.id,e.deadline_time,e.finished?1:0,e.is_current?1:0,e.is_next?1:0,e.average_entry_score||0,e.highest_score||0]),
-    teams:bs.teams.map(t=>[t.id,t.name,t.short_name]),
+    teams:bs.teams.map(t=>[t.id,t.name,t.short_name,t.code]),
     chips:(bs.chips||[]).map(c=>[c.name,c.number,c.start_event,c.stop_event]),
     cols,players,
     fixtures:fx.map(f=>[f.id,f.event||0,f.team_h,f.team_a,f.team_h_score,f.team_a_score,(f.finished||f.finished_provisional)?1:0,f.kickoff_time]),
