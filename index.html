@@ -22,6 +22,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(bsc-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(bsc-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(bsc-600-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Semi Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(bsc-700-ext.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light;
   --purple:#37003c;--purple-d:#23002a;--purple-m:#4b0a52;--violet:#963cff;--pink:#e90052;--pinkl:#ff2882;--cyan:#04f5ff;--green:#00ff87;
   --grad:linear-gradient(90deg,#00ff87,#04f5ff);--grad2:linear-gradient(135deg,#04f5ff,#00ff87);
@@ -507,13 +511,152 @@ h1,h2,h3{overflow-wrap:anywhere}
   .ring{width:78px}.ring svg{width:72px;height:72px}.ring b{top:23px;font-size:18px}.ring span{font-size:13.5px}
 }
 
+/* ================= v5: calmer mobile layout ================= */
+/* header: one compact row */
+.brand{display:flex;align-items:center;gap:12px;padding:12px 0 10px}
+.logo{flex:none}
+.logo .lt{font:800 22px/1 Poppins}
+.team{flex:1;min-width:0;padding:0}
+.team b{font:800 26px/1.15 Poppins,sans-serif}
+.team span{font-size:15px;margin-top:2px;color:#e8d8ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chg{margin-left:0;flex:none}
+@media (max-width:800px){
+  .logo .lt{display:none}
+  .brand{padding:10px 0 12px}
+  .team b{font-size:21px}
+  .team span{font-size:14px}
+  .chg{min-height:42px;padding:9px 14px;font-size:15px}
+}
+/* gameweek heading + week pills */
+.gwtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.gwtop h2{color:#fff;margin:0;font-size:24px;font-weight:800}
+.gwtop .early{font:600 13px Inter;color:#ffd84d;background:rgba(255,216,77,.12);border-radius:999px;padding:4px 10px}
+.wk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px -2px 0;padding:2px}
+.wk::-webkit-scrollbar{display:none}
+.wk button{flex:none;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;font:700 15px/1 Poppins;padding:9px 14px;min-height:40px}
+.wk button[aria-pressed=true]{background:#fff;color:var(--purple);border-color:#fff}
+.gw .dl{text-align:left;margin:10px 0 0;font-size:15.5px}
+/* hero */
+.hero5{padding:16px}
+.hz{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:14px}
+.hz-main{background:var(--grad2);color:var(--purple);border-radius:16px;padding:12px 18px 12px;text-align:center;min-width:132px}
+.hz-main b{display:block;font:800 60px/1 Poppins;letter-spacing:-.02em}
+.hz-l{display:block;font:700 13px/1.2 Inter;margin-bottom:2px}
+.hz-r{display:block;font:700 13px/1.2 Inter;margin-top:4px;opacity:.85}
+.hz-side{display:grid;gap:0}
+.hz-side div{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.hz-side div:last-child{border-bottom:0}
+.hz-side b{font:800 22px/1 Poppins;min-width:52px}
+.hz-side span{font-size:14.5px;line-height:1.25;color:#efe3f3}
+.cdl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:15.5px;color:#f3e9f6}
+.cdl .cdv{font:800 17px Poppins;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cdl .cdd{margin-left:auto;font-size:14px;color:#d9c6df}
+.cdl.urgent{border-color:rgba(255,40,130,.6);background:rgba(233,0,82,.22)}
+@media (max-width:380px){.hz{grid-template-columns:1fr}.hz-main{min-width:0}}
+/* pitch: tidier head, room between plates, condensed names */
+.pitchhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}
+.pitchhead .phl{min-width:0}
+.pitchhead b{font:700 18px/1.2 Poppins}
+.pitchhead .ph{display:block;font-size:14px;color:#d8f5e4;margin-top:2px}
+.mvtog{flex:none;margin-top:0;min-height:38px;padding:7px 12px;font-size:14px;border-radius:999px}
+.prow{gap:6px;margin:6px 0 16px;padding:0 4px}
+.plate{border-radius:7px}
+.plate .n{font:700 15.5px/1.2 "Barlow Semi Condensed",Inter,sans-serif;padding:4px 3px 3px;letter-spacing:0}
+.plate .f{font:600 13.5px/1.2 "Barlow Semi Condensed",Inter,sans-serif;padding:2px}
+.plate .p{font:800 16px/1.25 Poppins;padding:2px}
+.newb{font:800 10.5px/1 Poppins;padding:3px 6px;top:-10px;border-radius:5px}
+.legend{font-size:14px;text-align:center;padding:9px 12px}
+@media (max-width:420px){
+  .plate .n{font-size:15px}
+  .prow{gap:5px;padding:0 2px}
+  .shirtw{width:48px;height:48px}
+}
+/* calmer cards: one style, no coloured side bars */
+.tip,.jobs,.recap,.h2h-t{border-left:0}
+.tip{border-top:0}
+.tl{display:inline-flex;align-items:center;gap:6px}
+.tl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad2)}
+.side>.card,.side>.h2h-t{margin-bottom:14px}
+.sec-title{margin:24px 2px 10px}
+.recap{background:#fff}
+@media (max-width:800px){
+  h2{font-size:22px}
+  .card{padding:16px}
+  .tip{padding:16px}
+  .tt b{font-size:20px}
+  .big{font-size:28px}
+}
+/* likely points chart */
+.likely .lk-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.likely .lk-h h3{margin:0}
+.likely .lk-h span{font-size:13.5px;color:var(--muted)}
+.histo{margin-top:6px}
+@media (prefers-reduced-motion:no-preference){.hline{stroke-dasharray:900;animation:draw 1.4s ease-out both}.harea{animation:fadeUp .8s both}}
+/* rings fit four across on phones */
+@media (max-width:480px){
+  .rings{gap:4px 0}
+  .ring{width:25%;min-width:72px}
+  .ring svg{width:66px;height:66px}
+  .ring b{top:21px;font-size:16px}
+  .ring span{font-size:13px}
+}
+/* captain battle on phones: cards stack neatly */
+.battle{gap:18px}
+.bcard .rings{margin-top:4px}
+
+/* hero v5b: one big number, one stat strip, one-line countdown */
+.hz2{display:flex;align-items:center;gap:14px;margin-top:14px;background:var(--grad2);color:var(--purple);border-radius:16px;padding:10px 16px}
+.hz2 b{font:800 58px/1 Poppins;letter-spacing:-.02em}
+.hz-txt .a{display:block;font:800 18px/1.2 Poppins}
+.hz-txt .b{display:block;font:600 15px/1.3 Inter;opacity:.85;margin-top:2px}
+.hz-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;background:rgba(255,255,255,.07);border-radius:14px}
+.hz-strip div{text-align:center;padding:10px 4px;border-left:1px solid rgba(255,255,255,.12)}
+.hz-strip div:first-child{border-left:0}
+.hz-strip b{display:block;font:800 24px/1.1 Poppins}
+.hz-strip span{display:block;font:600 13.5px/1.25 Inter;color:#eadcef;margin-top:3px}
+.cdl{flex-wrap:nowrap;white-space:nowrap;margin-top:12px;padding:10px 12px}
+.cdl .cdv{font-size:17px}
+.wk button{flex:1 1 0;text-align:center;padding:9px 8px}
+@media (max-width:520px){.cdl .cdd{display:none}}
+
+.gw .range{text-align:left;font-size:15.5px;margin:12px 0 0}
+.hleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;font:700 15px Inter;color:var(--ink)}
+.hleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.gw .hleg{color:#fff}
+.gwtop h2{overflow-wrap:break-word}
+
+@media (max-width:480px){
+  .rings-card .rings{flex-wrap:nowrap;gap:2px}
+  .rings-card .ring{flex:1 1 0;min-width:0;width:auto}
+  .rings-card .ring svg{width:58px;height:58px}
+  .rings-card .ring b{top:18px;font-size:14.5px}
+  .rings-card .ring span{font-size:12.5px}
+}
+
+@media (max-width:400px){
+  .chg .ct{display:none}
+  .chg{padding:9px 14px}
+  .team b{font-size:20px}
+  .wk button{font-size:14px;padding:8px 4px;white-space:nowrap;min-height:38px}
+  .hz2{gap:10px;padding:10px 12px}
+  .hz2 b{font-size:48px}
+  .hz-txt .a{font-size:16px}
+  .hz-txt .b{font-size:14px}
+  .hz-strip b{font-size:21px}
+  .hz-strip span{font-size:13px}
+  .cdl{font-size:14px;gap:6px;padding:9px 10px}
+  .cdl .cdv{font-size:15px}
+  .bt span{font-size:12px;letter-spacing:-.01em}
+  .bt svg{width:26px;height:26px}
+  .bnav{padding-left:2px;padding-right:2px}
+}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="shirtclip"><path d="M12 4L16 2Q20 6 24 2L28 4L37 10L33 17L29 15V37H11V15L7 17L3 10Z"/></clipPath><linearGradient id="gGrad" x1="0" x2="1"><stop offset="0" stop-color="#00ff87"/><stop offset="1" stop-color="#04f5ff"/></linearGradient><linearGradient id="gGradV" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#04f5ff"/><stop offset="1" stop-color="#00ff87"/></linearGradient><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs></svg>
 <header class="top"><div class="wrap">
-  <div class="brand"><span class="logo"><i>G</i>Gaffer <small>FPL coach</small></span><button class="chg" id="teamBtn">Change team</button></div>
-  <div class="team"><b id="teamName">Loading…</b><span id="teamSub">Getting the latest Fantasy Premier League data</span></div>
+  <div class="brand"><span class="logo"><i>G</i><span class="lt">Gaffer</span></span><div class="team"><b id="teamName">Loading…</b><span id="teamSub">Getting the latest FPL data</span></div><button class="chg" id="teamBtn" aria-label="Change team">Change<span class="ct"> team</span></button></div>
   <nav class="tabs" aria-label="Sections">
     <button class="tab" data-tab="home" aria-selected="true">My team</button>
     <button class="tab" data-tab="captain">Captain</button>
@@ -967,14 +1110,24 @@ function radar(attrs,attrs2){
   return s+'</svg>';
 }
 function histo(arr,marks,unit,dark,step){
-  const s=sorted(arr);const lo=Math.max(0,Math.floor(qtl(s,.005))),hi=Math.ceil(qtl(s,.995));const span=Math.max(1,hi-lo),bins=Math.min(30,Math.ceil((span+1)/(step||1))),w=(span+(step||1)*.999)/bins;
-  const cnt=new Array(bins).fill(0);for(const v of arr){const b=Math.min(bins-1,Math.max(0,Math.floor((v-lo)/w)));cnt[b]++;}
-  const mx=Math.max(...cnt),W=320,H=120,bw=W/bins,x=v=>((v-lo)/(bins*w))*W;
-  let svg='<svg class="histo" viewBox="0 0 '+W+' '+(H+24)+'" role="img" aria-label="Chart of likely points">';
-  cnt.forEach((c,i)=>{const h=c/mx*(H-8);svg+='<rect x="'+(i*bw+1).toFixed(1)+'" y="'+(H-h).toFixed(1)+'" width="'+Math.max(1,bw-2).toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="url(#gGradV)" style="--i:'+i+'"/>';});
-  (marks||[]).forEach(([v,l,c],mi)=>{if(v<lo||v>hi)return;const X=x(v);const ty=mi%2?11:H+18;svg+='<line x1="'+X.toFixed(1)+'" y1="'+(mi%2?15:0)+'" x2="'+X.toFixed(1)+'" y2="'+H+'" stroke="'+c+'" stroke-width="2.5" stroke-dasharray="5 4"/><text x="'+Math.min(W-4,Math.max(4,X)).toFixed(1)+'" y="'+ty+'" text-anchor="'+(X<40?'start':X>W-40?'end':'middle')+'" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="'+c+'">'+l+'</text>';});
-  svg+='<text x="0" y="'+(H+18)+'" font-family="Inter,sans-serif" font-size="11.5" fill="'+(dark?'#e6d6ec':'#8a7a90')+'">'+lo+'</text><text x="'+W+'" y="'+(H+18)+'" text-anchor="end" font-family="Inter,sans-serif" font-size="11.5" fill="'+(dark?'#e6d6ec':'#8a7a90')+'">'+hi+' '+(unit||'pts')+'</text>';
-  return svg+'</svg>';
+  const s=sorted(arr);const lo=Math.max(0,Math.floor(qtl(s,.01))),hi=Math.max(lo+4,Math.ceil(qtl(s,.99)));const n=hi-lo+1;
+  const c=new Float64Array(n);for(const v of arr){const k=Math.round(v)-lo;if(k>=0&&k<n)c[k]++;}
+  const sg=Math.max(1.3,(n/22)*(step||1)),d=new Float64Array(n);for(let k=0;k<n;k++){let t=0;for(let j=Math.max(0,k-4*sg|0);j<=Math.min(n-1,k+4*sg|0);j++)t+=c[j]*Math.exp(-((k-j)*(k-j))/(2*sg*sg));d[k]=t;}
+  const mx=Math.max(...d)||1,W=320,H=110,T=14,x=v=>((v-lo)/(n-1))*W,y=v=>T+H-(v/mx)*(H-4);
+  const pts=[...d].map((v,k)=>[x(lo+k),y(v)]);
+  const line=pts.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  const tc=dark?'#e6d6ec':'#8a7a90';
+  let svg='<svg class="histo" viewBox="0 0 '+W+' '+(T+H+22)+'" role="img" aria-label="Chart of likely points"><defs><linearGradient id="hfill'+(dark?'d':'l')+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#04f5ff" stop-opacity=".55"/><stop offset="1" stop-color="#00ff87" stop-opacity=".08"/></linearGradient></defs>';
+  svg+='<line x1="0" y1="'+(T+H)+'" x2="'+W+'" y2="'+(T+H)+'" stroke="'+(dark?'rgba(255,255,255,.25)':'#e4dbe8')+'"/>';
+  svg+='<path class="harea" d="'+line+'L'+W+' '+(T+H)+'L0 '+(T+H)+'Z" fill="url(#hfill'+(dark?'d':'l')+')"/><path class="hline" d="'+line+'" fill="none" stroke="url(#gGrad)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  (marks||[]).forEach(([v,l,col],mi)=>{if(v<lo||v>hi)return;const X=x(v),Y=y(d[Math.min(n-1,Math.max(0,Math.round(v)-lo))]);const ty=mi%2?T-8:12;const anc=X<60?'start':X>W-60?'end':'middle';
+    svg+='<line x1="'+X.toFixed(1)+'" y1="'+(T-6)+'" x2="'+X.toFixed(1)+'" y2="'+(T+H)+'" stroke="'+col+'" stroke-width="2" stroke-dasharray="4 4"/><circle cx="'+X.toFixed(1)+'" cy="'+Y.toFixed(1)+'" r="5" fill="'+col+'" stroke="#fff" stroke-width="2"/>';});
+  svg+='<text x="0" y="'+(T+H+17)+'" font-family="Inter,sans-serif" font-size="12" fill="'+tc+'">'+lo+'</text><text x="'+W+'" y="'+(T+H+17)+'" text-anchor="end" font-family="Inter,sans-serif" font-size="12" fill="'+tc+'">'+hi+' '+(unit||'pts')+'</text>';
+  return svg+'</svg>'+((marks||[]).length?'<div class="hleg">'+marks.map(([v,l,col])=>'<span><i style="background:'+col+'"></i>'+l+'</span>').join('')+'</div>':'');
+}
+function heroNums(o){
+  return '<div class="hz2"><b'+(o.id?' id="'+o.id+'" data-v="'+o.v+'"':'')+'>'+o.big+'</b><div class="hz-txt"><span class="a">'+o.label+'</span>'+(o.sub?'<span class="b">'+o.sub+'</span>':'')+'</div></div>'+
+    '<div class="hz-strip">'+o.strip.map(([v,l,cnt,suf])=>'<div><b'+(cnt!=null?' data-count="'+cnt+'"'+(suf?' data-suf="'+suf+'"':''):'')+'>'+v+'</b><span>'+l+'</span></div>').join('')+'</div>';
 }
 function raceChart(hl){
   const R=raceData();if(!R.evs.length||R.teams.length<2)return '<p class="muted">Not enough history yet.</p>';
@@ -1001,6 +1154,8 @@ function tickCountdowns(){
   document.querySelectorAll('.cd[data-dl]').forEach(el=>{const ms=Math.max(0,new Date(el.dataset.dl)-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
     const set=(u,v)=>{const b=el.querySelector('[data-u='+u+']');const t=String(v).padStart(2,'0');if(b&&b.textContent!==t)b.textContent=t;};set('d',d);set('h',h);set('m',m);set('s',s);
     el.classList.toggle('urgent',ms<864e5);});
+  document.querySelectorAll('.cdl[data-dl]').forEach(el=>{const ms=Math.max(0,new Date(el.dataset.dl)-new Date());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    const b=el.querySelector('.cdv');const t=ms<=0?'now':(d?d+'d ':'')+String(h).padStart(d?2:1,'0')+'h '+String(m).padStart(2,'0')+'m '+String(s).padStart(2,'0')+'s';if(b&&b.textContent!==t)b.textContent=t;el.classList.toggle('urgent',ms<864e5);});
 }
 setInterval(tickCountdowns,1000);
 function confetti(){
@@ -1066,12 +1221,13 @@ function leagueRank(id){const L=st.snap&&st.snap.league;if(!L)return '';const r=
 function renderTop(){
   const e=((st.M&&st.M.T)||{}).entry;
   $('#teamName').textContent=e?e.name:'Choose your team';
-  $('#teamSub').textContent=e?(e.manager+(leagueRank(e.id)?' · '+leagueRank(e.id)+' in your league':'')+(e.pts!=null&&innerWidth>640?' · '+e.pts+' points':'')):'Tap “Change team” to pick yours';
+  $('#teamSub').textContent=e?(innerWidth<=800?[leagueRank(e.id)?leagueRank(e.id)+' in league':'',e.pts!=null?e.pts+' pts':''].filter(Boolean).join(' · '):e.manager+(leagueRank(e.id)?' · '+leagueRank(e.id)+' in your league':'')+(e.pts!=null?' · '+e.pts+' points':'')):'Tap “Change team” to pick yours';
 }
-function gwHead(i,g,opts){
-  const M=st.M,last=Math.min(5,M.gws.length-1),dl=M.ev.get(M.gws[0]).dl;
-  return '<div class="gwnav"><button class="navb" data-hg="'+(i-1)+'"'+(i<=0?' disabled':'')+' aria-label="Previous gameweek">‹ Previous</button><h2>Gameweek '+g+'</h2><button class="navb" data-hg="'+(i+1)+'"'+(i>=last?' disabled':'')+' aria-label="Next gameweek">Next ›</button></div>'+
-    '<p class="dl">'+(i===0?'Deadline <b>'+esc(dayText(dl))+'</b> ('+esc(leftText(dl))+')':(i===1?'Next week':'In '+i+' weeks')+' · early prediction, it will change')+'</p>';
+function gwHead(i,g,noDl){
+  const M=st.M,n=Math.min(3,M.gws.length),dl=M.ev.get(M.gws[0]).dl;
+  const pills='<div class="wk" role="group" aria-label="Choose gameweek">'+M.gws.slice(0,n).map((x,k)=>'<button data-hg="'+k+'" aria-pressed="'+(k===i)+'">'+(k===0?'This week':k===1?'Next week':'GW '+x)+'</button>').join('')+'</div>';
+  return '<div class="gwtop"><h2>Gameweek '+g+'</h2>'+(i>0?'<span class="early">Early prediction</span>':'')+'</div>'+pills+
+    (noDl?'':'<p class="dl">'+(i===0?'Deadline <b>'+esc(dayText(dl))+'</b> · '+esc(leftText(dl)):'Predictions for later weeks will change as news comes in.')+'</p>');
 }
 function plate(M,p,g,o){
   const pts=(p.proj[g]||0)*(o.cap?2:1);
@@ -1090,12 +1246,11 @@ function pitchHTML(M,b,g,SQ,title,A){
   const bench=b.bench.map((p,i)=>plate(M,p,g,{d:d++,ord:p.pos===1?'Keeper':ord(i+(b.bench[0]&&b.bench[0].pos===1?0:1))+' sub',tag:isNew(p)?'NEW':showTags&&cur.has(p.id)?'BENCH':''})).join('');
   const ins=b.xi.filter(p=>showTags&&!cur.has(p.id)&&!isNew(p)),outs=b.bench.filter(p=>showTags&&cur.has(p.id));
   const P=SQ?planSquad():null;
-  const tr=A?'Includes your transfer: '+esc(listNames(A.mv.outs.map(o=>o.web)))+' out, '+esc(listNames(A.mv.ins.map(p=>p.web)))+' in. ':P?'Without the recommended transfer. ':'';
-  const lu=showTags?(ins.length||outs.length?'Line-up: '+[ins.length?'start '+esc(listNames(ins.map(p=>p.web))):'',outs.length?'bench '+esc(listNames(outs.map(p=>p.web))):''].filter(Boolean).join(', ')+'.':(A?'No other changes.':'Same as your current team.')):'';
-  const tog=P?'<button class="mvtog" data-applymv="'+(A?0:1)+'">'+(A?'Show without the transfer':'Show with the transfer')+'</button>':'';
-  return '<div class="pitchwrap"><div class="pitchhead"><b>'+esc(title||'Your best team')+'</b><span class="ph">'+tr+lu+'</span>'+tog+'</div>'+
+  const tr=A?'Includes '+esc(listNames(A.mv.outs.map(o=>o.web)))+' → '+esc(listNames(A.mv.ins.map(p=>p.web))):P?'Without the suggested transfer':'';
+  const tog=P?'<button class="mvtog" data-applymv="'+(A?0:1)+'">'+(A?'Hide transfer':'Show transfer')+'</button>':'';
+  return '<div class="pitchwrap"><div class="pitchhead"><div class="phl"><b>'+esc(title||'Your best team')+'</b>'+(tr?'<span class="ph">'+tr+'</span>':'')+'</div>'+tog+'</div>'+
     '<div class="pitch">'+PITCH+rows+'</div><div class="bench"><span class="bl">Substitutes</span><div class="prow">'+bench+'</div></div>'+
-    '<div class="legend">The bottom number is each player’s predicted points (the captain’s are doubled). 🔥 = good chance of a big score. Tap any player for his card and full stats.</div></div>';
+    '<div class="legend">Numbers are predicted points (captain doubled) · 🔥 big-score chance · tap a player</div></div>';
 }
 function tipCard(o){
   return '<div class="tip'+(o.cls?' '+o.cls:'')+'"'+(o.attr?' '+o.attr:'')+(o.attr?' role="button" tabindex="0" style="cursor:pointer"':'')+'><span class="tl">'+o.label+'</span><div class="tmain">'+(o.shirt||'')+'<div class="tt"><b>'+o.main+'</b>'+(o.sub?'<span>'+o.sub+'</span>':'')+'</div>'+(o.big!=null?'<div class="big">'+o.big+'<small>'+(o.unit||'')+'</small></div>':'')+'</div>'+(o.body||'')+(o.more?'<span class="more">'+o.more+' ›</span>':'')+'</div>';
@@ -1103,8 +1258,7 @@ function tipCard(o){
 const chipsHTML=a=>'<div class="chips">'+a.filter(Boolean).map(c=>Array.isArray(c)?'<span class="chip '+c[1]+'">'+c[0]+'</span>':'<span class="chip">'+c+'</span>').join('')+'</div>';
 function chanceChips(p,g,cap){
   const c=chances(p,g),s=simP(p,g),k=cap?2:1,hi=cap?12:6;
-  return chipsHTML([p.pos>=2&&c.goal>=.08?[pc(c.goal)+' to score','g']:null,p.pos>=2&&c.assist>=.08?pc(c.assist)+' to assist':null,p.pos<=2?[pc(c.teamCS)+' clean sheet','g']:null,
-    pc(atLeast(s,hi/k))+' chance of '+hi+'+ pts',c.play<.85?[pc(c.play)+' chance to play','y']:null]);
+  return chipsHTML([p.pos<=2?[pc(c.teamCS)+' clean sheet','g']:[pc(c.goal)+' to score','g'],pc(atLeast(s,hi/k))+' chance of '+hi+'+ pts',c.play<.85?[pc(c.play)+' to play','y']:null]);
 }
 function swapHTML(m){
   return m.outs.map((o,i)=>{const n=m.ins[i];return '<div class="swap"><button class="side out" data-p="'+o.id+'">'+shirtW(o)+'<span><b>'+esc(o.web)+'</b><small>Sell · '+money(st.SQ.sell[o.id]??o.cost)+'</small></span></button><span class="arrow">→</span><button class="side in" data-p="'+n.id+'">'+shirtW(n)+'<span><b>'+esc(n.web)+'</b><small>Buy · '+money(n.cost)+'</small></span></button></div>';}).join('');
@@ -1129,10 +1283,13 @@ function viewHome(){
   const A=activePlan(),hit=A&&now?A.hit:0;
   const b=bestXI(A?A.sq:SQ.sq,g),sim=simXI(b,g),LP=leaguePreds(g);const me=LP.rows.find(x=>x.id===st.cur);const pts=b.pts-hit;
   const LS=leagueSim(g),mineS=LS.byId.get(st.cur),dl=M.ev.get(g).dl;
-  const hero='<section class="gw hero4">'+gwHead(i,g)+(now?countdownHTML(dl):'')+
-    '<div class="stats3"><div class="st"><b data-count="'+Math.round(LP.avg)+'">'+Math.round(LP.avg)+'</b><span>League average</span></div><div class="st main"><b id="bigPts" data-v="'+Math.round(pts)+'">'+Math.round(pts)+'</b><span>Your predicted points</span></div><div class="st"><b data-count="'+Math.round((mineS?mineS.win:0)*100)+'" data-suf="%">'+pc(mineS?mineS.win:0)+'</b><span>Chance you top the league this week</span></div></div>'+
-    (mineS?'<div class="histwrap"><span class="hl">Your likely points this week</span>'+histo(mineS.tot,[[LP.avg,'League avg','#ffd84d'],[pts,'You '+Math.round(pts),'#ffffff']],'pts',true)+'</div>':'')+
-    '<p class="range">'+(me?'Predicted <b>'+ord(me.wk)+'</b> of '+LP.rows.length+' in your league · ':'')+'most likely <b>'+Math.round(sim.lo-hit)+'–'+Math.round(sim.hi-hit)+'</b> points'+(hit?' (after the 4-point cost)':'')+'</p></section>';
+  const win=mineS?mineS.win:0,lo=Math.round(sim.lo-hit),hi=Math.round(sim.hi-hit);
+  const hero='<section class="gw hero5">'+gwHead(i,g,true)+
+    '<div class="hz2"><b id="bigPts" data-v="'+Math.round(pts)+'">'+Math.round(pts)+'</b><div class="hz-txt"><span class="a">Your predicted points</span><span class="b">Most likely '+lo+'–'+hi+(hit?' (after −4)':'')+'</span></div></div>'+
+    '<div class="hz-strip"><div><b data-count="'+Math.round(LP.avg)+'">'+Math.round(LP.avg)+'</b><span>League avg</span></div><div><b data-count="'+Math.round(win*100)+'" data-suf="%">'+pc(win)+'</b><span>Win the week</span></div><div><b>'+(me?ord(me.wk):'–')+'</b><span>Place this week</span></div></div>'+
+    (now?'<div class="cdl" data-dl="'+dl.toISOString()+'"><span class="cdi">⏱</span><span>Deadline in</span><b class="cdv">'+esc(leftText(dl))+'</b><span class="cdd">'+esc(dayText(dl))+'</span></div>':'<p class="dl" style="margin:12px 0 0">Predictions for later weeks will change as news comes in.</p>')+'</section>';
+  const likely=mineS?'<div class="card likely"><div class="lk-h"><h3>How sure is Gaffer?</h3><span>3,000 simulated gameweeks</span></div>'+histo(mineS.tot,[[LP.avg,'League avg '+Math.round(LP.avg),'#b07a00'],[pts,'You '+Math.round(pts),'#e90052']])+
+    '<p class="small" style="margin:6px 0 0">Most likely between <b>'+lo+'</b> and <b>'+hi+'</b> points. You beat the league average in <b>'+pc(atLeast(mineS.tot,LP.avg))+'</b> of the simulations.</p></div>':'';
   const cap=b.cap,vice=b.vice;
   const tips=[];
   tips.push(tipCard({label:'Captain',attr:'data-p="'+cap.id+'"',shirt:shirtW(cap,'<span class="capb">C</span>'),main:'Make '+esc(cap.web)+' captain',sub:esc(oppText(cap,g))+(vice?' · Vice: '+esc(vice.web):''),big:f1(cap.proj[g]*2),unit:'pts',body:chanceChips(cap,g,true)}));
@@ -1143,8 +1300,8 @@ function viewHome(){
     else tips.push(tipCard({label:'Transfer',cls:'vio',attr:'data-go="transfers"',main:'Save your free transfer',sub:'No swap gains more than about a point. Next week you will have '+Math.min(5,st.ft+1)+' free transfers.',more:'See the options anyway'}));}
   const cur=new Set(SQ.xi),isNew=p=>!!(A&&A.ins.has(p.id)),ins=b.xi.filter(p=>!cur.has(p.id)&&!isNew(p)),outs=b.bench.filter(p=>cur.has(p.id)),newXI=b.xi.filter(isNew);
   const NM=a=>esc(listNames(a.map(p=>p.web)));
-  if(ins.length||outs.length)tips.push(tipCard({label:'Your line-up',cls:'pinkc',main:ins.length?'Start '+NM(ins):'Bench '+NM(outs),sub:[ins.length&&outs.length?'Bench '+NM(outs)+'.':'',newXI.length?NM(newXI)+' (new) goes straight in.':'',A?'Counts your transfer.':''].filter(Boolean).join(' '),body:chipsHTML([...ins.map(p=>[esc(p.web)+' '+f1(p.proj[g])+' pts','g']),...outs.map(p=>[esc(p.web)+' '+f1(p.proj[g])+' pts','r'])])}));
-  else tips.push(tipCard({label:'Your line-up',main:'Keep the same eleven'+(newXI.length?', with '+NM(newXI)+' in for '+NM(A.mv.outs):''),sub:'That is the best starting team for gameweek '+g+(A?' after your transfer.':'.')}));
+  if(now){}else if(ins.length||outs.length)tips.push(tipCard({label:'Your line-up',cls:'pinkc',main:ins.length?'Start '+NM(ins):'Bench '+NM(outs),sub:[ins.length&&outs.length?'Bench '+NM(outs)+'.':'',newXI.length?NM(newXI)+' (new) goes straight in.':'',A?'Counts your transfer.':''].filter(Boolean).join(' '),body:chipsHTML([...ins.map(p=>[esc(p.web)+' '+f1(p.proj[g])+' pts','g']),...outs.map(p=>[esc(p.web)+' '+f1(p.proj[g])+' pts','r'])])}));
+  else if(!now)tips.push(tipCard({label:'Your line-up',main:'Keep the same eleven'+(newXI.length?', with '+NM(newXI)+' in for '+NM(A.mv.outs):''),sub:'That is the best starting team for gameweek '+g+(A?' after your transfer.':'.')}));
   if(now){const ch=chipList(M).filter(c=>!c.used);if(ch.length){const benchPts=b.bench.reduce((a,p)=>a+(p.proj[g]||0),0);const bb=ch.find(c=>c.name==='bboost'),tc=ch.find(c=>c.name==='3xc');
     const go=(bb&&benchPts>=13&&bb.stop-g<=2)||(tc&&cap.proj[g]>=9&&tc.stop-g<=1);
     tips.push(tipCard({label:'Chips',attr:'data-open="chips"',main:go?(bb&&benchPts>=13?'Play your Bench Boost':'Play your Triple Captain'):'Keep your chips for later',sub:[bb?'Bench Boost would add about '+Math.round(benchPts)+' pts':'',tc?'Triple Captain on '+esc(cap.web)+' would add about '+Math.round(cap.proj[g])+' pts':''].filter(Boolean).join('. ')+'.',more:'See every chip'}));}}
@@ -1154,7 +1311,7 @@ function viewHome(){
   const teaser=fx.length?'<div class="sec-title"><h2>Predicted scores</h2></div><div class="card tight">'+fx.map(f=>matchRow(M,f)).join('')+'<button class="btn wide" data-ask="results" style="margin-top:10px">See all predicted scores</button></div>':'';
   const inst=(!st.tipOff&&matchMedia('(max-width:799px)').matches&&!(matchMedia('(display-mode: standalone)').matches||navigator.standalone))?
     '<div class="installtip" style="margin-top:14px"><span>'+(st.installEvt?'Put Gaffer on your home screen like an app.':'Keep Gaffer on your phone: tap <b>Share</b> (or ⋮), then <b>Add to Home Screen</b>.')+'</span>'+(st.installEvt?'<button class="btn pri" data-install>Install</button>':'')+'<button class="btn" data-tipoff>OK</button></div>':'';
-  return '<div class="home"><div>'+hero+pitchHTML(M,b,g,SQ,'Your best team for gameweek '+g,A)+'</div><div class="side">'+(now?jobsCard(g,b,A):'')+h2hTeaser(g)+(now?recapCard():'')+'<div class="sec-title"><h2>Why Gaffer says this</h2></div><div class="tips">'+tips.join('')+'</div>'+teaser+inst+'</div></div>'+footer();
+  return '<div class="home"><div>'+hero+pitchHTML(M,b,g,SQ,'Your best team',A)+'</div><div class="side">'+(now?jobsCard(g,b,A):'')+likely+h2hTeaser(g)+(now?recapCard():'')+'<div class="sec-title"><h2>Why Gaffer says this</h2></div><div class="tips">'+tips.join('')+'</div>'+teaser+inst+'</div></div>'+footer();
 }
 function footer(){return '<div class="foot"><div class="btnrow"><button class="btn" data-ask="">Ask Gaffer a question</button><button class="btn" data-open="help">How Gaffer works</button></div><p>Data updated '+esc(dayText(new Date(st.snap.at)))+'. Gaffer refreshes every few hours.</p><p class="small">Unofficial fan-made helper using public Fantasy Premier League data. Not affiliated with the Premier League.</p></div>';}
 function noTeam(){return '<section class="card" style="text-align:center"><h2>Which team is yours?</h2><p class="lead">Pick your team to see your best eleven, captain and transfers.</p><button class="btn pri" data-open="picker">Choose my team</button></section>';}
@@ -1176,7 +1333,7 @@ function viewCaptain(){
   return '<section class="gw" style="border-radius:var(--r)">'+gwHead(i,g)+'<p class="range" style="margin-top:0">The captain scores <b>double points</b>. Gaffer picks the player most likely to score big.'+(A?' Includes your transfer ('+esc(listNames(A.mv.ins.map(p=>p.web)))+' in).':'')+'</p></section>'+
     '<div class="sec-title"><h2>Captain battle</h2><span class="muted">Points shown doubled</span></div><div class="battle">'+list.slice(0,3).map((p,k)=>{const c=chances(p,g),s=simP(p,g);const d2=Float32Array.from(s,v=>v*2);
       return '<div class="bcard'+(k===0?' win':'')+'" data-p="'+p.id+'" role="button" tabindex="0">'+(k===0?'<span class="crown">👑 Gaffer’s pick</span>':'<span class="crown alt">Option '+(k+1)+'</span>')+'<div class="bc-h">'+shirtW(p,'<span class="capb">C</span>')+'<div class="bc-t"><b>'+esc(p.web)+'</b><small>'+esc(oppText(p,g))+'</small></div><div class="big">'+f1((p.proj[g]||0)*2)+'<small>pts</small></div></div>'+
-        '<div class="rings">'+(p.pos<=2?ring(c.teamCS,'clean sheet'):ring(c.goal,'to score'))+ring(c.involve,'goal or assist','#963cff')+ring(atLeast(s,6),'12+ points','#e90052')+'</div>'+histo(d2,[[(p.proj[g]||0)*2,'Predicted','#e90052']],'pts',false,2)+'</div>';}).join('')+'</div>'+
+        '<div class="rings">'+(p.pos<=2?ring(c.teamCS,'clean sheet'):ring(c.goal,'to score'))+ring(c.involve,'goal or assist','#963cff')+ring(atLeast(s,6),'12+ points','#e90052')+'</div></div>';}).join('')+'</div>'+
     '<div class="sec-title"><h2>Why '+esc(top.web)+'</h2></div>'+
     tipCard({label:'Captain',attr:'data-p="'+top.id+'"',shirt:shirtW(top,'<span class="capb">C</span>'),main:esc(top.web),sub:esc(oppText(top,g))+'. Vice-captain: '+esc(list[1]?list[1].web:'–'),big:f1(top.proj[g]*2),unit:'pts',
       body:chanceChips(top,g,true)+(R.good.length?'<ul class="why">'+R.good.slice(0,4).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')+(R.bad.length?'<ul class="why bad">'+R.bad.slice(0,2).map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'')})+
@@ -1203,8 +1360,8 @@ function viewTransfers(){
   const all=[...ones,...twos].filter(m=>st.hits||m.outs.length<=st.ft).sort((a,b)=>b.net-a.net);const save=!all.length||all[0].net<1.2;
   const opt=(id,label,vals,cur,fmt)=>'<div class="optrow"><span class="ol">'+label+'</span><div class="seg" id="'+id+'">'+vals.map(v=>'<button data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+fmt(v)+'</button>').join('')+'</div></div>';
   const dl=M.ev.get(M.gws[0]).dl;
-  return '<section class="gw" style="border-radius:var(--r)"><div class="gwnav" style="grid-template-columns:1fr"><h2>Transfers</h2></div><p class="dl">Deadline <b>'+esc(dayText(dl))+'</b> ('+esc(leftText(dl))+')</p>'+
-    '<div class="stats3"><div class="st"><b>'+money(SQ.bank)+'</b><span>In the bank</span></div><div class="st main"><b>'+(save?'0':(all[0].net>=0?'+':'')+f1(all[0].net))+'</b><span>Points gained by the best move</span></div><div class="st"><b>'+st.ft+'</b><span>Free transfers</span></div></div></section>'+
+  return '<section class="gw" style="border-radius:var(--r)"><div class="gwtop"><h2>Transfers for gameweek '+M.gws[0]+'</h2></div><p class="dl">Deadline <b>'+esc(dayText(dl))+'</b></p>'+
+    heroNums({big:save?'0':(all[0].net>=0?'+':'')+f1(all[0].net),label:save?'Save your transfer':'Points the best move gains',sub:save?'Nothing gains more than a point':'Over '+esc(hzWords()),strip:[[money(SQ.bank),'In the bank'],[String(st.ft),'Free transfers'],[(()=>{const ms=Math.max(0,dl-new Date()),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24;return d?d+'d '+h+'h':h+'h';})(),'To deadline']]})+'</section>'+
     (save?'<div style="margin-top:14px">'+tipCard({label:'Advice',main:'Save your free transfer this week',sub:'Nothing gains more than about a point over '+esc(hzWords())+'. Next week you will have '+Math.min(5,st.ft+1)+' free transfers.'})+'</div>':'')+
     '<div class="sec-title"><h2>'+(save?'Options if you still want to move':'Your best options')+'</h2></div><div class="stack">'+(all.length?all.slice(0,st.mlim||3).map((m,k)=>moveCard(M,m,W,k)).join(''):'<div class="card"><p class="muted">No transfer fits your budget and gains points.</p></div>')+'</div>'+
     (all.length>(st.mlim||3)?'<button class="btn wide" data-mmore style="margin-top:12px">Show more options</button>':'')+
@@ -1224,10 +1381,10 @@ function viewLeague(){
   const order=LP.rows.slice().sort((a,b)=>(a.rank||99)-(b.rank||99));
   const odds=LS.teams.slice().sort((a,b)=>b.win-a.win);const mx=Math.max(.01,odds[0]?odds[0].win:0);
   const rid=st.SQ?defaultRival():null,H=rid?h2h(st.cur,rid,g):null;const R=recap();
-  const hero='<section class="gw" style="border-radius:var(--r)">'+gwHead(i,g)+'<div class="stats3"><div class="st"><b>'+Math.round(LP.avg)+'</b><span>League average</span></div><div class="st main"><b>'+(me?Math.round(me.pr):'–')+'</b><span>Your predicted points</span></div><div class="st"><b data-count="'+Math.round((mineS?mineS.win:0)*100)+'" data-suf="%">'+pc(mineS?mineS.win:0)+'</b><span>Chance you top the league this week</span></div></div>'+
+  const hero='<section class="gw" style="border-radius:var(--r)">'+gwHead(i,g)+heroNums({big:me?Math.round(me.pr):'–',label:'Your predicted points',sub:'League average '+Math.round(LP.avg),strip:[[pc(mineS?mineS.win:0),'Win the week',Math.round((mineS?mineS.win:0)*100),'%'],[me?ord(me.wk):'–','Place this week'],[me&&me.rank?ord(me.rank):'–','In the table now']]})+
     (me&&i===0&&me.rank?'<p class="range">If the predictions come true you would '+(me.newRank===me.rank?'stay <b>'+ord(me.rank)+'</b>':'move from <b>'+ord(me.rank)+'</b> to <b>'+ord(me.newRank)+'</b>')+' in the league table.</p>':'')+'</section>';
   const battle='<div class="sec-title"><h2>Who will win gameweek '+g+'?</h2></div><div class="card tight"><p class="small muted" style="margin:4px 6px 8px">Each team’s chance of the top score this week, from 3,000 simulated gameweeks.</p>'+
-    odds.map((t,k)=>[t,k]).filter(([t,k])=>k<6||t.id===st.cur).map(([t,k])=>'<button class="row odds'+(t.id===st.cur?' me':'')+'" data-team="'+t.id+'"><span class="rank">'+(k+1)+'</span><span class="rt"><b>'+esc(t.name)+(t.id===st.cur?' <span class="tag p">you</span>':'')+'</b><small>'+esc(t.man)+' · predicted '+Math.round(t.pr)+' pts</small><div class="bar"><i style="width:'+(t.win/mx*100)+'%"></i></div></span><span class="rv">'+pc(t.win)+'<small>to win</small></span></button>').join('')+'</div>';
+    odds.map((t,k)=>[t,k]).filter(([t,k])=>k<5||t.id===st.cur).map(([t,k])=>'<button class="row odds'+(t.id===st.cur?' me':'')+'" data-team="'+t.id+'"><span class="rank">'+(k+1)+'</span><span class="rt"><b>'+esc(t.name)+(t.id===st.cur?' <span class="tag p">you</span>':'')+'</b><small>'+esc(t.man)+' · predicted '+Math.round(t.pr)+' pts</small><div class="bar"><i style="width:'+(t.win/mx*100)+'%"></i></div></span><span class="rv">'+pc(t.win)+'<small>to win</small></span></button>').join('')+'</div>';
   const others=order.filter(x=>x.id!==st.cur);
   const h2hHTML=H?'<div class="sec-title"><h2>Head to head</h2></div><div class="card h2h"><label class="ol" for="rivalSel">Your rival</label><select id="rivalSel" class="sel">'+others.map(x=>'<option value="'+x.id+'"'+(x.id===rid?' selected':'')+'>'+esc(x.name)+' ('+esc(x.man)+')</option>').join('')+'</select>'+
     '<div class="h2h-row big"><div class="h2h-side me"><b>You</b><span>'+Math.round(H.a.pr)+' pts</span></div><div class="h2h-mid"><b data-count="'+Math.round(H.win*100)+'" data-suf="%">'+pc(H.win)+'</b><span>chance you win</span></div><div class="h2h-side them"><b>'+esc(H.b.name)+'</b><span>'+Math.round(H.b.pr)+' pts</span></div></div><div class="splitbar"><i style="width:'+(H.win*100)+'%"></i></div>'+
